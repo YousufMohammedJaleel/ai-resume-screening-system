@@ -1,0 +1,9 @@
+John Doe
+Python Developer
+
+Skills:
+Python
+Machine Learning
+Data Analysis
+SQL
+Communication
