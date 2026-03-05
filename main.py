@@ -1,4 +1,5 @@
 import os
+import PyPDF2
 
 # clear terminal (optional)
 os.system("clear")
@@ -11,10 +12,17 @@ skills_input = input("Enter required skills (comma separated): ")
 # convert skills into list
 required_skills = [skill.strip().lower() for skill in skills_input.split(",")]
 
-# read resume file
-with open("resume.txt", "r") as file:
-    resume_text = file.read().lower()
+# read resume from PDF
+with open("resume.pdf", "rb") as file:
+    reader = PyPDF2.PdfReader(file)
+    resume_text = ""
 
+    for page in reader.pages:
+        text = page.extract_text()
+        if text:
+            resume_text += text
+
+resume_text = resume_text.lower()
 matched_skills = []
 
 # check matching skills
